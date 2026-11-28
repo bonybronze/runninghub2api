@@ -284,55 +284,7 @@ WHERE status='active'
         WHEN instr(remain_points,'.')>0 THEN substr(remain_points,1,instr(remain_points,'.')-1)
         ELSE remain_points
       END AS INTEGER) <= 0`, "NO_COINS: coins=0 points=0", ts)
-	if _, err := s.db.Exec(`
-CREATE TABLE IF NOT EXISTS egress_nodes (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  group_name TEXT NOT NULL DEFAULT '默认分组',
-  name TEXT NOT NULL DEFAULT '',
-  proxy_type TEXT NOT NULL DEFAULT 'http',
-  host TEXT NOT NULL,
-  port INTEGER NOT NULL,
-  username TEXT NOT NULL DEFAULT '',
-  password TEXT NOT NULL DEFAULT '',
-  status TEXT NOT NULL DEFAULT '可用',
-  latency INTEGER,
-  region TEXT NOT NULL DEFAULT '',
-  remark TEXT NOT NULL DEFAULT '',
-  usage_count INTEGER NOT NULL DEFAULT 0,
-  success_count INTEGER NOT NULL DEFAULT 0,
-  failure_count INTEGER NOT NULL DEFAULT 0,
-  max_failure_count INTEGER NOT NULL DEFAULT 3,
-  disabled_reason TEXT NOT NULL DEFAULT '',
-  last_used_at TEXT NOT NULL DEFAULT '',
-  last_success_at TEXT NOT NULL DEFAULT '',
-  last_failure_at TEXT NOT NULL DEFAULT '',
-  external_id TEXT NOT NULL DEFAULT '',
-  source TEXT NOT NULL DEFAULT '',
-  created_at TEXT NOT NULL DEFAULT (datetime('now'))
-);
-CREATE INDEX IF NOT EXISTS idx_egress_nodes_status ON egress_nodes(status);
-CREATE INDEX IF NOT EXISTS idx_egress_nodes_host ON egress_nodes(proxy_type, host, port, username);
-CREATE INDEX IF NOT EXISTS idx_egress_nodes_external ON egress_nodes(external_id);
-CREATE TABLE IF NOT EXISTS egress_subscriptions (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  name TEXT NOT NULL DEFAULT 'nodes',
-  group_name TEXT NOT NULL DEFAULT 'nodes',
-  url TEXT NOT NULL DEFAULT '',
-  interval_minutes INTEGER NOT NULL DEFAULT 30,
-  enabled INTEGER NOT NULL DEFAULT 1,
-  last_sync_at TEXT NOT NULL DEFAULT '',
-  last_sync_status TEXT NOT NULL DEFAULT '',
-  last_error TEXT NOT NULL DEFAULT '',
-  last_added INTEGER NOT NULL DEFAULT 0,
-  last_updated INTEGER NOT NULL DEFAULT 0,
-  last_removed INTEGER NOT NULL DEFAULT 0,
-  last_total INTEGER NOT NULL DEFAULT 0,
-  created_at TEXT NOT NULL DEFAULT (datetime('now')),
-  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
-);
-`); err != nil {
-		return err
-	}
+	// Proxy pool / subscription tables are intentionally omitted from the public tree.
 	for _, col := range []struct{ name, ddl string }{
 		{"rh_status", "rh_status TEXT NOT NULL DEFAULT ''"},
 		{"queue_index", "queue_index INTEGER NOT NULL DEFAULT 0"},

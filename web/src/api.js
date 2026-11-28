@@ -170,34 +170,4 @@ export const api = {
   saveTemplate: (body) => request('/admin/templates', { method: 'POST', body }),
   deleteTemplate: (id) => request(`/admin/templates/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
-  listProxies: (group = '', page = 1, pageSize = 50) => {
-    const q = new URLSearchParams()
-    if (group) q.set('group', group)
-    q.set('page', String(page || 1))
-    q.set('page_size', String(pageSize || 50))
-    return request(`/admin/proxies?${q.toString()}`)
-  },
-  listProxyGroups: () => request('/admin/proxies/groups'),
-  importProxies: (items, source = 'manual') =>
-    request('/admin/proxies/import', { method: 'POST', body: { items, source } }),
-  importProxiesText: (text, group_name = 'nodes', exact_sync = true) =>
-    request('/admin/proxies/import', {
-      method: 'POST',
-      body: { text, group_name, exact_sync, source: 'text' },
-    }),
-  getProxySubscription: () => request('/admin/proxies/subscriptions'),
-  saveProxySubscription: (body) =>
-    request('/admin/proxies/subscriptions', { method: 'PUT', body }),
-  refreshProxySubscription: () =>
-    request('/admin/proxies/subscriptions/refresh', { method: 'POST' }),
-  deleteProxySubscription: (clearGroup = false) =>
-    request('/admin/proxies/subscriptions', {
-      method: 'DELETE',
-      body: { clear_group: !!clearGroup },
-    }),
-  deleteProxy: (id) => request(`/admin/proxies/${id}`, { method: 'DELETE' }),
-  enableProxy: (id) => request(`/admin/proxies/${id}/enable`, { method: 'POST' }),
-  disableProxy: (id) => request(`/admin/proxies/${id}/disable`, { method: 'POST' }),
-  testProxy: (id) => request(`/admin/proxies/${id}/test`, { method: 'POST' }),
-
 }

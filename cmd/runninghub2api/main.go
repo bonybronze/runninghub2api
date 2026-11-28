@@ -10,7 +10,6 @@ import (
 
 	"github.com/trae/runninghub2api/internal/accounts"
 	"github.com/trae/runninghub2api/internal/config"
-	"github.com/trae/runninghub2api/internal/egress"
 	"github.com/trae/runninghub2api/internal/httpapi"
 	"github.com/trae/runninghub2api/internal/store"
 	"github.com/trae/runninghub2api/internal/tasks"
@@ -44,10 +43,6 @@ func main() {
 	dailyClaimer := accounts.NewDailyLoginClaimer(st, cfg.BaseURL, 12*time.Hour)
 	dailyClaimer.Start()
 	defer dailyClaimer.Stop()
-
-	subPoller := egress.NewSubscriptionPoller(st, time.Minute)
-	subPoller.Start()
-	defer subPoller.Stop()
 
 	uploadCleaner := uploads.NewCleaner(st, cfg.DataDir, cfg.UploadKeepHours, 30*time.Minute)
 	uploadCleaner.Start()

@@ -53,7 +53,6 @@ const detailForm = reactive({
   source: '',
   external_id: '',
   max_concurrency: 1,
-  egress_id: 0,
 })
 
 function fillDetailForm(a) {
@@ -67,7 +66,6 @@ function fillDetailForm(a) {
   detailForm.source = a?.source || ''
   detailForm.external_id = a?.external_id || ''
   detailForm.max_concurrency = Number(a?.max_concurrency) || 1
-  detailForm.egress_id = Number(a?.egress_id) || 0
 }
 const headerCheckEl = ref(null)
 const toolbarButtonClass = 'h-8 justify-center px-3 text-xs'
@@ -255,7 +253,6 @@ const detailFields = computed(() => {
     { label: 'Identify', value: dash(a.identify), copy: !!a.identify, mono: true },
     { label: '指纹', value: a.has_fingerprint || a.fingerprint_json ? '有' : '无' },
     { label: '指纹 JSON', value: dash(a.fingerprint_json), copy: !!a.fingerprint_json, mono: true, wide: true, pre: true },
-    { label: '绑定出口', value: a.egress_label || (a.egress_id ? `#${a.egress_id}` : '—'), mono: true },
     { label: '冷却至', value: dash(a.cooldown_until), mono: true },
     { label: '失败次数', value: dash(a.fail_count ?? 0) },
     { label: '最近余额时间', value: dash(a.last_balance_at), mono: true },
@@ -886,7 +883,6 @@ async function saveDetailAccount() {
       source: String(detailForm.source || ''),
       external_id: String(detailForm.external_id || ''),
       max_concurrency: maxConc,
-      egress_id: Number(detailForm.egress_id) || 0,
     })
     detail.value = acc
     fillDetailForm(acc)
@@ -1207,7 +1203,6 @@ onUnmounted(() => {
               <th class="py-3 pr-5">视频</th>
               <th class="py-3 pr-5">领取日</th>
               <th class="py-3 pr-5">指纹</th>
-              <th class="py-3 px-3 text-center">出口</th>
               <th class="py-3 px-3 text-center">并发</th>
               <th class="py-3 px-3 text-center">RH在途</th>
               <th class="py-3 px-3 text-center">冷却</th>
@@ -1269,7 +1264,6 @@ onUnmounted(() => {
                   :label="a.has_fingerprint ? '有' : '无'"
                 />
               </td>
-              <td class="px-3 py-3 text-center font-mono text-xs text-muted-foreground">{{ a.egress_label || '—' }}</td>
               <td class="px-3 py-3 text-center font-mono text-xs">
                 {{ a.inflight || 0 }}/{{ a.max_concurrency || 1 }}
               </td>
@@ -1287,7 +1281,7 @@ onUnmounted(() => {
               </td>
             </tr>
             <tr v-if="!loading && !filtered.length">
-              <td :colspan="isAdmin ? 19 : 18" class="py-8 text-center text-sm text-muted-foreground">
+              <td :colspan="isAdmin ? 18 : 17" class="py-8 text-center text-sm text-muted-foreground">
                 暂无账号。可单独添加、批量导入，或通过推送接口同步。
               </td>
             </tr>
@@ -1541,10 +1535,6 @@ onUnmounted(() => {
             <label class="block space-y-1.5">
               <span class="text-xs font-medium text-muted-foreground">并发上限</span>
               <Input v-model="detailForm.max_concurrency" type="number" block min="1" max="64" />
-            </label>
-            <label class="block space-y-1.5">
-              <span class="text-xs font-medium text-muted-foreground">出口 ID</span>
-              <Input v-model="detailForm.egress_id" type="number" block min="0" placeholder="0=清除" />
             </label>
           </div>
           <div class="grid grid-cols-2 gap-3">

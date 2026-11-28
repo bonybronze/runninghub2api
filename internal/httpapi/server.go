@@ -105,16 +105,9 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("/admin/tasks", s.withActor(s.handleAdminTasks))
 	s.mux.HandleFunc("/admin/templates", s.withActor(s.handleAdminTemplates))
 	s.mux.HandleFunc("/admin/templates/", s.withActor(s.handleAdminTemplateByID))
-	s.mux.HandleFunc("/admin/proxies/import", s.withAdmin(s.handleImportProxies))
-	s.mux.HandleFunc("/admin/proxies/groups", s.withAdmin(s.handleProxyGroups))
-	s.mux.HandleFunc("/admin/proxies/subscriptions/refresh", s.withAdmin(s.handleProxySubscriptionRefresh))
-	s.mux.HandleFunc("/admin/proxies/subscriptions", s.withAdmin(s.handleProxySubscriptions))
-	s.mux.HandleFunc("/admin/proxies/", s.withAdmin(s.handleAdminProxyByID))
-	s.mux.HandleFunc("/admin/proxies", s.withAdmin(s.handleAdminProxies))
 	// 普通用户可用个人 API Key 推送到自己的号池；管理员可指定 user_id。
 	s.mux.HandleFunc("/admin/sync/accounts", s.withActor(s.handlePushAccounts))
 	s.mux.HandleFunc("/api/accounts/push", s.withActor(s.handlePushAccounts))
-	s.mux.HandleFunc("/api/proxies/push", s.withAdmin(s.handlePushProxies))
 	s.mux.Handle("/", s.spaHandler())
 }
 

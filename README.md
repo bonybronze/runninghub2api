@@ -92,7 +92,7 @@ GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o runninghub2api ./cmd/runninghu
 bash deploy/install.sh
 ```
 
-默认监听 `:8088`。对外建议 Nginx/Caddy 反代并开 HTTPS。
+默认监听 `:8088`。对外建议用 Nginx/Caddy 做 HTTPS 接入。
 
 ### 方式 B：Docker Compose
 
